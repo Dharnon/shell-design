@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base reset ─── */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Design tokens como CSS vars ─── */
+:root {
+  /* Override desde JS para full control, pero aquí van los defaults */
+  --radius: 0.5rem;
+
+  --shell-bg: hsl(0 0% 100%);
+  --shell-sidebar: hsl(220 14% 96%);
+  --shell-border: hsl(220 13% 91%);
+  --shell-header-bg: hsl(0 0% 100%);
+  --shell-text: hsl(220 9% 10%);
+  --shell-muted: hsl(220 9% 46%);
+  --shell-accent: hsl(221 83% 53%);
+  --shell-accent-foreground: hsl(0 0% 100%);
+}
+
+/* ─── Dark mode (opcional) ─── */
+.dark {
+  --shell-bg: hsl(222 47% 11%);
+  --shell-sidebar: hsl(222 47% 9%);
+  --shell-border: hsl(217 33% 17%);
+  --shell-header-bg: hsl(222 47% 11%);
+  --shell-text: hsl(210 40% 98%);
+  --shell-muted: hsl(215 20% 65%);
+  --shell-accent: hsl(217 91% 60%);
+  --shell-accent-foreground: hsl(222 47% 11%);
+}
