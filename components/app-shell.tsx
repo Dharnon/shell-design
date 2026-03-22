@@ -57,7 +57,7 @@ function SidebarNav({ items, collapsed }: SidebarNavProps) {
   )
 }
 
-function NavItemRow({ item, collapsed }: NavItemProps) {
+function NavItemRow({ item, collapsed }: { item: NavItem; collapsed?: boolean }) {
   const [open, setOpen] = React.useState(false)
   const hasChildren = item.children && item.children.length > 0
 
@@ -221,7 +221,7 @@ export function AppShell({
 
   const sidebarWidth = isOpen ? LAYOUT.sidebarWidth : LAYOUT.sidebarCollapsed
 
-  const rootVars: React.CSSProperties = {
+  const rootVars: Record<string, string> = {
     ...shellTokens,
     ...(extraVars ?? {}),
   }
