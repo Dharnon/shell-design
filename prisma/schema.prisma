@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Region {
+  id           String        @id @default(cuid())
+  name         String        @unique
+  code         String        @unique
+  supermarkets Supermarket[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Supermarket {
+  id        String   @id @default(cuid())
+  name      String
+  chain     String
+  logoUrl   String?
+  address   String?
+  latitude  Float?
+  longitude Float?
+  regionId  String
+  region    Region   @relation(fields: [regionId], references: [id])
+  offers    Offer[]
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([regionId])
+  @@index([chain])
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+model Product {
+  id         String    @id @default(cuid())
+  name       String
+  brand      String?
+  barcode    String?   @unique
+  categoryId String
+  category   Category  @relation(fields: [categoryId], references: [id])
+  imageUrl   String?
+  unit       String?
+  offers     Offer[]
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([categoryId])
+  @@index([barcode])
+  @@index([name])
+}
+
+model Offer {
+  id            String      @id @default(cuid())
+  productId     String
+  product       Product     @relation(fields: [productId], references: [id])
+  supermarketId String
+  supermarket   Supermarket @relation(fields: [supermarketId], references: [id])
+  priceOriginal Float
+  priceOffer    Float
+  discountPct   Int
+  startDate     DateTime
+  endDate       DateTime
+  isActive      Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([productId])
+  @@index([supermarketId])
+  @@index([isActive, endDate])
+  @@index([discountPct])
+}
